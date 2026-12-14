@@ -1,4 +1,5 @@
 # Roguelike Level Ups
+**A roguelike-inspired perk progression system for Skyrim.**
 ![A roguelike-inspired perk progression system for Skyrim.](screenshots/main.png)
 
 
