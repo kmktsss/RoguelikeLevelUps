@@ -175,7 +175,7 @@ For potential limitations and edge cases, see [Compatibility](#-compatibility).
 
 ---
 
-## 🔧 Compatibility
+## Compatibility
 
 ### Perk Overhauls
 
@@ -285,10 +285,4 @@ Special thanks to everyone contributing to the Skyrim modding community!
 ## Links
 
 - **Nexus Mods Profile:** [ScriptKillThePlayer](https://www.nexusmods.com/profile/ScriptKillThePlayer)
-- **GitHub Repository:** [Roguelike Level Ups](../../)
-
----
-
-**Enjoy a new way to build your character!**
-
-*Every level-up is a new opportunity. Every perk is a gamble.*
+- **Nexus Mods Mod Page:** [Roguelike Level Ups](https://www.nexusmods.com/skyrimspecialedition/mods/203240)
