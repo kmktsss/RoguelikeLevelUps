@@ -1,6 +1,6 @@
 # Roguelike Level Ups
+![A roguelike-inspired perk progression system for Skyrim.](screenshots/main.png)
 
-**A roguelike-inspired perk progression system for Skyrim.**
 
 Roguelike Level Ups is an SKSE plugin built using [CommonLibSSE-NG](https://github.com/CharmedBaryon/CommonLibSSE-NG) that completely changes how perks are acquired in Skyrim.
 
@@ -236,7 +236,7 @@ Bug reports and compatibility reports are welcome!
 
 ---
 
-## 🐛 Bug Reports & Support
+## Bug Reports & Support
 
 If you encounter a bug or unexpected behavior, please report it through:
 
@@ -262,7 +262,7 @@ Detailed bug reports make troubleshooting much easier!
 
 ---
 
-## 📜 License
+## License
 
 This project is licensed under the MIT License.
 
@@ -270,7 +270,7 @@ See the [LICENSE](LICENSE) file for details.
 
 ---
 
-## 🙏 Credits
+## Credits
 
 - **SKSE Team** — Skyrim Script Extender.
 - **alandtse and the CommonLibSSE-NG contributors** — CommonLibSSE-NG.
