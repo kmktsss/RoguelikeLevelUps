@@ -1,0 +1,410 @@
+:root{
+    /* === COLORS === */
+    --accent-gold:   #e8a13c;
+    --perk-actorValue-red:    #d84c4c; 
+    --perk-actorValue-blue:   #4f9fd8;
+    --perk-actorValue-green:  #5cb87a; 
+    --perk-actorValue-gold:#ffd36b;
+    --perk-actorValue-gold-glow: rgba(255,211,107,.6);
+
+    --text-regular:#b9c2cc;
+    --text-muted:#8f9aa6;
+    --text-white:#fff;
+    --text-gray-req:#7d8793;
+    --color-black:#000;
+
+    --bg-menu-start:#0b1118;
+    --bg-menu-end:#06090d;
+    --bg-card-start:#0e151d;
+    --bg-card-end:#090c11;
+    --bg-btn:#0b1016;
+
+    --border-card:rgba(255,255,255,.06);
+    --border-details:rgba(255,255,255,.08);
+    --border-gold-08:rgba(255,215,120,.08);
+    --border-gold-25:rgba(255,215,120,.25);
+    --border-gold-30:rgba(255,215,120,.3);
+    --border-gold-35:rgba(255,215,120,.35);
+    --border-gold-40:rgba(255,215,120,.4);
+
+    --shadow-black-80:rgba(0,0,0,.8);
+    --shadow-black-90:rgba(0,0,0,.9);
+
+    --scrollbar-track:#1b2029;
+    --scrollbar-thumb-hover:#f4b559;
+
+    /* === FONTS === */
+    --font-heading: Cinzel;
+    --font-body: Inter, sans-serif;
+
+    /* === SCALE === */
+    --ui-scale: 1;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+#app{
+  width: 100%;
+  height: 100%;
+  zoom: var(--ui-scale);
+}
+.hidden{
+    visibility: hidden;
+}
+body{
+    height:100vh;
+    font-family:var(--font-body);
+    background:transparent;
+}
+
+/* тёмный игровой фон */
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+}
+
+/* окно */
+.perk-menu{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    min-width:930px;
+    padding:30px;
+    border-radius:18px;
+    background:linear-gradient(140deg,var(--bg-menu-start),var(--bg-menu-end));
+    border:1px solid var(--border-gold-25);
+
+    box-shadow:
+        0 0 60px var(--shadow-black-90),
+        inset 0 0 30px var(--border-gold-08);
+
+    transition:.5s;
+}
+
+.perk-menu.closed{
+    transform:translate(-50%,-50%) scale(.6);
+    opacity:0;
+}
+
+.top-bar{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:25px;
+}
+
+h1{
+    font-family:var(--font-heading);
+    letter-spacing:4px;
+    font-size:26px;
+    color:var(--perk-actorValue-gold);
+    text-shadow:0 0 4px var(--perk-actorValue-gold-glow);
+}
+
+.available-perk-points{
+    margin-top:6px;
+    font-size:13px;
+    letter-spacing:2px;
+    color:var(--text-muted);
+}
+
+#perk-count{
+    color:var(--text-white);
+    font-weight:600;
+    margin-left:6px;
+}
+
+/* крестик */
+.minimize-btn{
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    border:1px solid var(--border-gold-30);
+    background:transparent;
+    color:var(--perk-actorValue-gold);
+    font-size:18px;
+    transition:.3s;
+}
+
+.minimize-btn:hover{
+    background:var(--perk-actorValue-gold);
+    color:var(--color-black);
+    /* box-shadow:0 0 15px rgba(255,215,120,.7); */
+}
+
+/* сетка */
+.perk-grid{
+    display:flex;
+    flex-direction: row;
+    /* max-width: 890px; */
+    gap:28px;
+    /* overflow-y: scroll; */
+}
+
+/* карточка */
+.perk-card-container{
+    position:relative;
+    height: 400px;
+    width: 270px;
+}
+.perk-card-interactive{
+    position:relative;
+    height: 400px;
+    width: 270px;
+    /* perspective: 1000px; */
+    transform-style: preserve-3d;
+    transition: transform 0.6s linear;
+}
+.perk-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 8px 30px 8px;
+    border-radius:14px;
+    background:linear-gradient(160deg,var(--bg-card-start),var(--bg-card-end));
+    border:1px solid var(--border-card);
+    overflow:hidden;
+    transform-style: preserve-3d;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.card-hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.flip {
+    transform: rotateY(180deg);
+}
+.card-back{
+    transform: rotateY(180deg);
+}
+
+/* неоновый glow */
+.glow{
+    position:absolute;
+    width:140%;
+    height:140%;
+    top:-20%;
+    left:-20%;
+    opacity:0;
+    transition:.4s;
+    pointer-events: none;
+}
+
+.perk-card:hover .glow{
+    opacity:1;
+}
+
+.perk-card:hover{
+    border-color:var(--border-gold-40);
+    box-shadow:0 10px 30px var(--shadow-black-80);
+}
+
+.perk-card h2{
+    font-family:var(--font-heading);
+    color:var(--text-white);
+    margin-bottom:6px;
+    font-weight: bold;
+}
+
+.perk-requirements{
+    font-size:12px;
+    letter-spacing:2px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.req{
+    color:var(--text-gray-req);
+    font-size:12px;
+    margin:6px 0 10px;
+}
+.scroll-wrapper{
+    overflow-y: auto;
+    scrollbar-color: var(--accent-gold) var(--scrollbar-track);
+    scrollbar-width: thin;
+    max-height: 180px;
+    display: flex;
+    justify-content: center;
+    height: 100%;
+}
+.scroll-wrapper--next-perks{
+    max-height: 296.8px;
+    margin-bottom: 14px;
+}
+.scroll-wrapper::-webkit-scrollbar {
+    width: 5px;
+}
+.scroll-wrapper::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 4px;
+}
+  
+.scroll-wrapper::-webkit-scrollbar-thumb {
+    background: var(--accent-gold);
+    border-radius: 4px;
+}
+  
+.scroll-wrapper::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
+.perk-description{
+    color: var(--text-regular);
+    font-size: 16px;
+    text-align: center;
+    padding: 0 12px 0 12px;
+    margin: auto;
+}
+
+/* кнопка */
+.select-btn{
+    width:100%;
+    padding:11px;
+    border-radius:8px;
+    border:1px solid var(--border-gold-35);
+    background: var(--bg-btn);
+    color:var(--perk-actorValue-gold);
+    letter-spacing:2px;
+    transition:.3s;
+}
+.card-back > .select-btn {
+    margin-top: auto;
+}
+.flip-btn{
+    color:var(--perk-actorValue-gold);
+    transition:.3s;
+    width: 30px;
+    height: 30px;
+    padding: 4px;
+    border-radius:4px;
+    border: 0px solid var(--border-gold-35);
+    padding: 3px 0.5px 0 0 ;
+    position: absolute;
+    right: -8px;
+    top: -8px;
+    background: none;
+}
+.select-btn:hover, .flip-btn:hover{
+    background:var(--perk-actorValue-gold);
+    color:var(--color-black);
+}
+
+/* блок ranks + branches */
+.perk-extra{
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    letter-spacing:2px;
+    color:var(--text-muted);
+    margin:auto 0 14px;
+}
+.perk-extra span:nth-of-type(2) {
+    text-align: right;
+}
+/* скрытая панель */
+.perk-details{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:.4s ease;
+    border-top:1px solid var(--border-details);
+    margin-top:10px;
+    padding-top:0;
+}
+
+.perk-card.open .perk-details{
+    max-height:300px;
+    opacity:1;
+    padding-top:15px;
+}
+.perk-name, .perk-requirements, .perk-description, .perk-extra,.select-btn {
+    width:224px;
+}
+/* NEXT PERKS  */
+h3{
+    font-size:12px;
+    letter-spacing:2px;
+    color:var(--perk-actorValue-gold);
+    margin-bottom:10px;
+    width:224px;
+    font-weight: bold;
+
+}
+.next-perks-name{
+    color: var(--perk-actorValue-gold);
+    font-size: 14px;
+    margin-bottom: 2px;
+    font-family: var(--font-heading);
+    text-align: center;
+}
+.next-perks-description{
+    color: var(--text-regular);
+    text-align: center;
+    font-size: 14px;
+}
+.next-perks-container{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 12px 0 0;
+    width: 224px;
+}
+.perk-requirements.red , .next-perks-name.red{
+    color: var(--perk-actorValue-red);
+}
+.perk-requirements.blue , .next-perks-name.blue{
+    color: var(--perk-actorValue-blue);
+}
+.perk-requirements.green , .next-perks-name.green{
+    color: var(--perk-actorValue-green);
+}
+.perk-requirements.gold , .next-perks-name.gold{
+    color: var(--perk-actorValue-gold);
+}
+
+/* 1024×768*/
+@media (max-width: 1279px){
+    :root{ --ui-scale: 0.88; }
+}
+/* 1280×720 / 1280×800 */
+@media (max-width: 1365px){
+    :root{ --ui-scale: 0.94; }
+}
+
+/* 1600×900 / 1680×1050 */
+@media (min-width: 1600px){
+    :root{ --ui-scale: 1.08; }
+}
+
+/* Full HD */
+@media (min-width: 1920px){
+    :root{ --ui-scale: 1.15; }
+}
+
+/* 2560×1440 */
+@media (min-width: 2560px){
+    :root{ --ui-scale: 1.32; }
+}
+
+/* 3440×1440 */
+@media (min-width: 3440px){
+    :root{ --ui-scale: 1.43; }
+}
+
+/* 3840×2160 (4K) */
+@media (min-width: 3840px){
+    :root{ --ui-scale: 1.55; }
+}
+
+/* 5120×2880 (5K) */
+@media (min-width: 5120px){
+    :root{ --ui-scale: 1.72; }
+}

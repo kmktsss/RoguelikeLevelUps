@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/mini_menu.css">
+
+</head>
+
+<body>
+    <div id="app" class="hidden">
+
+        <div class="overlay"></div>
+
+        <div class="perk-menu" id="perk-menu">
+            <div class="top-bar">
+                <div class="title-block">
+                    <h1 id="translation-perkSelectionTitle">PERK SELECTION</h1>
+                    <div class="available-perk-points" >
+                        <span id="translation-availablePoints">AVAILABLE POINTS</span>
+                         
+                        <span id="perk-count">2</span>
+                    </div>
+                </div>
+
+                <button class="minimize-btn" id="minimize-btn">—</button>
+            </div>
+            <div class="perk-grid" id="perkGrid">
+            </div>
+        </div>
+
+        <div class="mini-menu" id="mini-menu">
+            <div class="perk-indicator">
+                <span id="mini-perk-count">1</span>
+                <div class="pulse"></div>
+            </div>
+            <div class="mini-menu-hotkey" id="mini-menu-hotkey">F12</div>
+        </div>
+
+    </div>
+    <script src="scripts/mod_init.js"></script>
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/stores.js"></script>
+    <script src="scripts/svg.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+
+</html>

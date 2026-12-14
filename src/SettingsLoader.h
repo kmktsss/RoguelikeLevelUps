@@ -1,0 +1,10 @@
+#pragma once
+
+namespace SettingsLoader {
+    void Load();
+
+    uint32_t GetKeyOpenCloseMenu();
+    std::string_view GetKeyNameOpenCloseMenu();
+
+    const std::string& GetLanguage(); 
+}

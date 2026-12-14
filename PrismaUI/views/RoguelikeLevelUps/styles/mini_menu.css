@@ -1,0 +1,111 @@
+:root {
+    /* Backgrounds */
+    --mini-menu-bg-start: #0b1118;
+    --mini-menu-bg-end: #06090d;
+
+    /* Primary accent (gold) */
+    --accent-gold: #ffd36b;
+    --accent-gold-glow: rgba(255, 215, 107, 0.6);
+    --accent-gold-glow-inner: rgba(255, 215, 107, 0.15);
+    --accent-gold-strong-glow: rgba(255, 215, 107, 0.7);
+    --accent-gold-pulse: rgba(255, 215, 107, 0.4);
+
+    /* Text */
+    --text-primary: #000;
+    --text-secondary: #c9c9c9;
+}
+
+.mini-menu{
+    position: fixed;
+    top: 25%;
+    right: 30px;
+    width: 70px;
+    height: 70px;
+
+    background: linear-gradient(
+        135deg,
+        var(--mini-menu-bg-start),
+        var(--mini-menu-bg-end)
+    );
+
+    border: 1px solid var(--accent-gold);
+    border-radius: 16px;
+
+    box-shadow:
+        0 0 8px var(--accent-gold-glow),
+        inset 0 0 10px var(--accent-gold-glow-inner);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    transition: .5s;
+    transform: scale(.6) translateY(-50%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mini-menu.opened{
+    transform: scale(1) translateY(-50%);
+    opacity: 1;
+}
+
+.perk-indicator{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 36px;
+
+    background: var(--accent-gold);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 16px;
+
+    box-shadow: 0 0 12px var(--accent-gold-strong-glow);
+
+    z-index: 1;
+    transform: translate(-32%, -32%);
+}
+
+.pulse{
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 36px;
+    height: 36px;
+
+    border-radius: 50%;
+    background: var(--accent-gold-pulse);
+
+    animation: pulseWave 1.6s infinite;
+
+    z-index: 0;
+    transform: translate(-32%, -32%);
+}
+
+@keyframes pulseWave{
+    0%{
+        transform: scale(1);
+        opacity: .6;
+    }
+    100%{
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+.mini-menu-hotkey{
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    letter-spacing: 1px;
+}
