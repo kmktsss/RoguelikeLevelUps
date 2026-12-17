@@ -1,9 +1,18 @@
+
 {
     "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
     "name": "roguelike-level-ups",
     "version-string": "1.0.0",
     "dependencies": [
         "simpleini",
-        "nlohmann-json"
+        "nlohmann-json",
+        "directxmath",
+        "directxtk",
+        "rapidcsv",
+        {
+            "name": "spdlog",
+            "features": ["wchar"]
+        },
+        "xbyak"
     ]
 }

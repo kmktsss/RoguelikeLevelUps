@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
-
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
 project(RoguelikeLevelUps VERSION 1.0.0 LANGUAGES CXX)
 
 if(DEFINED ENV{SKYRIM_MODS_FOLDER_SE} AND IS_DIRECTORY "$ENV{SKYRIM_MODS_FOLDER_SE}")
@@ -10,14 +12,41 @@ if(DEFINED ENV{SKYRIM_MODS_FOLDER_AE} AND IS_DIRECTORY "$ENV{SKYRIM_MODS_FOLDER_
     set(OUTPUT_FOLDER_AE "$ENV{SKYRIM_MODS_FOLDER_AE}/${PROJECT_NAME}")
 endif()
 
-# ---------- CommonLibSSE ----------
-find_package(CommonLibSSE CONFIG REQUIRED)
+# ---------- CommonLibSSE NG ----------
 
-file(GLOB_RECURSE SOURCES src/*)
+# Disable CommonLib unit tests
+set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
 
-add_commonlibsse_plugin(${PROJECT_NAME} SOURCES ${SOURCES})
+# Add CommonLib source
+add_subdirectory(
+    "${CMAKE_CURRENT_SOURCE_DIR}/lib/commonlibsse-ng"
+    "${CMAKE_CURRENT_BINARY_DIR}/CommonLibSSE"
+    EXCLUDE_FROM_ALL
+)
+
+# Import SKSE plugin helper functions
+include(
+    "${CMAKE_CURRENT_SOURCE_DIR}/lib/commonlibsse-ng/cmake/CommonLibSSE.cmake"
+)
+
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
+    src/*.cpp
+    src/*.h
+    src/*.hpp
+)
+
+add_commonlibsse_plugin(${PROJECT_NAME}
+    SOURCES ${SOURCES}
+)
+
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_23)
+
 target_precompile_headers(${PROJECT_NAME} PRIVATE PCH.h)
+
+target_link_libraries(${PROJECT_NAME}
+    PRIVATE
+    CommonLibSSE::CommonLibSSE
+)
 
 # ---------- Creatig copies ----------
 function(add_skse_copy TARGET_NAME OUTPUT_FOLDER)
