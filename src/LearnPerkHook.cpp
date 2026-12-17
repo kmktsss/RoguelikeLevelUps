@@ -3,7 +3,7 @@
 
 void LearnPerkHook::Hook()
 {
-    uintptr_t address = REL::VariantID(51648, 52521, 0).address();
+    uintptr_t address = REL::VariantID(51648, 52521, 0x8EE6D0).address();
     _LearnPerk = SKSE::GetTrampoline().write_branch<5>(address, LearnPerk);
 }
 

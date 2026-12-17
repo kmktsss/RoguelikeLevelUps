@@ -14,7 +14,8 @@ The plugin also features a customizable, collapsible selection interface, additi
 **Supported game versions:**
 - Skyrim Special Edition 1.5.97:  tested with a large modlist (1,300+ mods); no issues found.
 - Skyrim Anniversary Edition 1.6.1170:   tested; no issues found. Testing was not performed with a large modlist.
-- Other runtime versions: Not tested. Compatibility with other versions, including VR and GOG, is unknown BUT MOST LIKELY the plugin may work partially or not at all and crash your game. See [Compatibility](#-compatibility) for more information.
+- Skyrim VR:   not tested; but should work.
+- Other runtime versions: Not tested. Compatibility with other versions, including GOG, is unknown BUT MOST LIKELY the plugin may work partially or not at all and crash your game. See [Compatibility](#-compatibility) for more information.
 
 ---
 
@@ -201,7 +202,7 @@ The plugin is compatible with and recommended for use alongside:
 ### Known Limitations
 
 **Game versions**
-The plugin hooks directly into the vanilla perk acquisition function using a runtime-specific address. Since this address may differ between Skyrim runtime versions, compatibility with versions other than 1.5.97 and 1.6.1170 is not guaranteed.
+The plugin hooks directly into the vanilla perk acquisition function using a runtime-specific address. Since this address may differ between Skyrim runtime versions, compatibility with versions other than 1.5.97, 1.6.1170 and VR is not guaranteed.
 
 On unsupported or untested runtime versions, this may cause the game to crash on startup or prevent the plugin from properly intercepting and disabling the vanilla perk acquisition process, resulting in some of the plugin's functionality being unavailable.
 
