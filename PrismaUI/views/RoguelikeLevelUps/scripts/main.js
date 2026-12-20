@@ -116,8 +116,8 @@ const UI_STATE = {
   function attachEvents() {
     const minimizeBtn = document.getElementById('minimize-btn');
     minimizeBtn.addEventListener("click", ()=>{
-      window.PrismaUIInvokeMinimizeView();
-      window.PrismaUIMinimizeView("ok");  
+      window.RLU_InvokeMinimizeView();
+      window.RLU_MinimizeView("ok");  
     });
 
     document.querySelectorAll(".perk-card-container").forEach((card,index_container) => {
@@ -137,7 +137,7 @@ const UI_STATE = {
           btn.addEventListener("click",()=>{
             //to make some consistancy fo rerenders 
             if(!UI_STATE.isSelectBtnLocked){
-              window.PrismaUISelectPerkIndex(index_container);
+              window.RLU_SelectPerkIndex(index_container);
               UI_STATE.isSelectBtnLocked = true;
             }
           })
@@ -152,9 +152,9 @@ function updatePerkCount(count) {
   perkCount.innerHTML = `${count}`;
   miniPerkCount.innerHTML = `${count}`;
 }
-// ===== PrismaUI =====
+// ===== Backend =====
 // C++ to JS
-window.PrismaUIUpdatePerksData = (data) => {
+window.RLU_UpdatePerksData = (data) => {
   const {chosenPerks,perkCount} = data;
   renderPerkGrid(chosenPerks);
   updatePerkCount(perkCount);
@@ -163,7 +163,7 @@ window.PrismaUIUpdatePerksData = (data) => {
   UI_STATE.isSelectBtnLocked = false;
   return "ok";
 };
-window.PrismaUIInvokeMinimizeView = (() => {
+window.RLU_InvokeMinimizeView = (() => {
   const perkMenu = document.getElementById("perk-menu");
   const miniMenu = document.getElementById("mini-menu");
   return () => {
@@ -173,7 +173,7 @@ window.PrismaUIInvokeMinimizeView = (() => {
   }
 })();
 
-window.PrismaUIInvokeMaximizeView = (() => {
+window.RLU_InvokeMaximizeView = (() => {
   const perkMenu = document.getElementById("perk-menu");
   const miniMenu = document.getElementById("mini-menu");
   return () => {
@@ -183,7 +183,7 @@ window.PrismaUIInvokeMaximizeView = (() => {
   }
 })();
 
-window.PrismaUILoadInitialData = (initData) =>{
+window.RLU_LoadInitialData = (initData) =>{
   Object.entries(initData).forEach(([key,val])=>{
     INIT_DATA[key] = val;
   });
@@ -193,11 +193,11 @@ window.PrismaUILoadInitialData = (initData) =>{
   return "ok";
 }
 // JS to C++ 
-// window.PrismaUIMinimizeView 
-// window.PrismaUISelectPerkIndex 
+// window.RLU_MinimizeView 
+// window.RLU_SelectPerkIndex 
 
 // =====TEST======
 // const testChosenPerks = {"chosenPerks":[{"actorValue":"Alchemy","cost":0.0,"description":"Potions and poisons you make are 20% stronger.","maxRank":5,"name":"Alchemist","nextPerks":[{"actorValue":"Alchemy","cost":20.0,"description":"Potions you mix that restore Health, Magicka or Stamina are 25% more powerful.","maxRank":1,"name":"Physician","nextPerks":[{"actorValue":"Alchemy","cost":30.0,"description":"Poisons you mix are 25% more effective.","maxRank":1,"name":"Poisoner","nextPerks":[],"thisRank":1}],"thisRank":1}],"thisRank":1},{"actorValue":"Enchanting","cost":0.0,"description":"New enchantments are 20% stronger.","maxRank":5,"name":"Enchanter","nextPerks":[{"actorValue":"Enchanting","cost":20.0,"description":"Soul gems provide extra magicka for recharging.","maxRank":1,"name":"Soul Squeezer","nextPerks":[],"thisRank":1},{"actorValue":"Enchanting","cost":50.0,"description":"Skill enchantments on armor are 25% stronger.","maxRank":1,"name":"Insightful Enchanter","nextPerks":[],"thisRank":1},{"actorValue":"Enchanting","cost":30.0,"description":"Fire enchantments on weapons and armor are 25% stronger.","maxRank":1,"name":"Fire Enchanter","nextPerks":[],"thisRank":1}],"thisRank":1},{"actorValue":"Block","cost":0.0,"description":"Blocking is 20% more effective.","maxRank":5,"name":"Shield Wall","nextPerks":[{"actorValue":"Block","cost":30.0,"description":"Arrows that hit the shield do no damage.","maxRank":1,"name":"Deflect Arrows","nextPerks":[{"actorValue":"Block","cost":50.0,"description":"Blocking with a shield reduces incoming fire, frost, and shock damage by 50%.","maxRank":1,"name":"Elemental Protection","nextPerks":[],"thisRank":1}],"thisRank":1},{"actorValue":"Block","cost":30.0,"description":"Time slows down if you are blocking during an enemy's power attack.","maxRank":1,"name":"Quick Reflexes","nextPerks":[],"thisRank":1},{"actorValue":"Block","cost":30.0,"description":"Able to do a power bash.","maxRank":1,"name":"Power Bash","nextPerks":[],"thisRank":1}],"thisRank":1},{"actorValue":"LightArmor","cost":0.0,"description":"Increase armor rating for Light armor by 20%.","maxRank":5,"name":"Agile Defender","nextPerks":[{"actorValue":"LightArmor","cost":30.0,"description":"25% Armor bonus if wearing all Light Armor: head, chest, hands, feet.","maxRank":1,"name":"Custom Fit","nextPerks":[],"thisRank":1}],"thisRank":1},{"actorValue":"Speech","cost":0.0,"description":"Buying and selling prices are 10% better.","maxRank":5,"name":"Haggling","nextPerks":[{"actorValue":"Speech","cost":30.0,"description":"Can bribe guards to ignore crimes.","maxRank":1,"name":"Bribery","nextPerks":[],"thisRank":1},{"actorValue":"Speech","cost":30.0,"description":"10% better prices with the opposite sex.","maxRank":1,"name":"Allure","nextPerks":[],"thisRank":1}],"thisRank":1}],"perkCount":2}
 // testChosenPerks.chosenPerks.length = 4
-// window.PrismaUIUpdatePerksData(testChosenPerks);
+// window.RLU_UpdatePerksData(testChosenPerks);
 // setAppVisible();

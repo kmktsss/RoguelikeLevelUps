@@ -32,11 +32,35 @@ include(
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
     src/*.cpp
     src/*.h
-    src/*.hpp
+
+    ui_backend/*.cpp
+    ui_backend/*.h
+
+    ui_backend/PrismaUI/*.cpp
+    ui_backend/PrismaUI/*.h
+
+    ui_backend/VanillaUI/*.cpp
+    ui_backend/VanillaUI/*.h
+
+    ui_backend/MagelightUI/*.cpp
+    ui_backend/MagelightUI/*.h
+
+    ui_api/*.cpp
+    ui_api/*.h
 )
 
 add_commonlibsse_plugin(${PROJECT_NAME}
     SOURCES ${SOURCES}
+)
+
+target_include_directories(${PROJECT_NAME}
+    PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/src"
+        "${CMAKE_CURRENT_SOURCE_DIR}/ui_backend"
+        "${CMAKE_CURRENT_SOURCE_DIR}/ui_backend/PrismaUI"
+        "${CMAKE_CURRENT_SOURCE_DIR}/ui_backend/VanillaUI"
+        "${CMAKE_CURRENT_SOURCE_DIR}/ui_backend/MagelightUI"
+        "${CMAKE_CURRENT_SOURCE_DIR}/ui_api"
 )
 
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_23)

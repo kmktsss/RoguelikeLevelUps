@@ -1,5 +1,5 @@
 #pragma once
-#include "PrismaUIHandler.h"
+#include "./ui_backend/UIHandler.h"
 
 class MenuHandler : public RE::BSTEventSink<RE::MenuOpenCloseEvent> {
 public:
@@ -35,6 +35,6 @@ private:
     MenuHandler() = default;
    
     void OnStatsMenuClosed() {
-        PrismaUIHandler::OnStatsMenuClosed();
+        UIHandler::OnStatsMenuClosed();
     }
 };

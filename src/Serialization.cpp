@@ -1,7 +1,7 @@
 #pragma once
 #include "Serialization.h"
 #include "PRNG.h"
-#include "PrismaUIHandler.h"
+#include "./ui_backend/UIHandler.h"
 #include "PerksHandler.h"
 
 namespace Serialization {
@@ -53,7 +53,7 @@ namespace Serialization {
                 }
 
                 PRNG::LoadSeed(state);
-                PrismaUIHandler::OnLoad();
+                UIHandler::OnLoad();
 
             }
         }
@@ -62,7 +62,7 @@ namespace Serialization {
             logger::info("Serialization OnRevert");
             PRNG::GenerateSeed();
             PerksHandler::OnRevert();
-            PrismaUIHandler::OnRevert();
+            UIHandler::OnRevert();
             logger::info("Serialization: reverted all state");
 
         }

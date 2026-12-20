@@ -1,6 +1,6 @@
 #pragma once
-#include "PrismaUIHandler.h"
 #include "SettingsLoader.h"
+#include "./ui_backend/UIHandler.h"
 
 class InputHandler : public RE::BSTEventSink<RE::InputEvent*> {
 public:
@@ -47,7 +47,7 @@ private:
         if (device == RE::INPUT_DEVICE::kKeyboard) {
 
             if (key == SettingsLoader::GetKeyOpenCloseMenu()) {
-                PrismaUIHandler::OnKeyDown();
+                UIHandler::OnKeyDown();
             }
         }
 

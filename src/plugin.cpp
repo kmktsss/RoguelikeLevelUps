@@ -6,9 +6,9 @@
 #include "Serialization.h"
 #include "PRNG.h"
 #include "SettingsLoader.h"
+#include "./ui_backend/UIHandler.h"
 #include "InputHandler.h"
 #include "MenuHandler.h"
-#include "PrismaUIHandler.h"
 #include "LearnPerkHook.h"
 #include "TranslationManager.h"
 
@@ -19,7 +19,7 @@ void OnSKSEMessage(SKSE::MessagingInterface::Message* msg) {
         logger::info("kDataLoaded");
         player = RE::PlayerCharacter::GetSingleton();
         PerksHandler::ProcessPerks();
-        PrismaUIHandler::InitPerkSelectionView();
+        UIHandler::Init();
 
     } else if (msg->type == SKSE::MessagingInterface::kPostLoadGame) {
         logger::info("kPostLoadGame");
