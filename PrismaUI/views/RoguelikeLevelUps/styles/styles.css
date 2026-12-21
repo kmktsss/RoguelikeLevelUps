@@ -13,13 +13,13 @@
     --text-gray-req:#7d8793;
     --color-black:#000;
 
-    --bg-menu-start:#0b1118;
+    --bg-menu-start:#06090d;
     --bg-menu-end:#06090d;
-    --bg-card-start:#0e151d;
+    --bg-card-start:#090c11;
     --bg-card-end:#090c11;
     --bg-btn:#0b1016;
 
-    --border-card:rgba(255,255,255,.06);
+    --border-card:rgb(41, 41, 41);
     --border-details:rgba(255,255,255,.08);
     --border-gold-08:rgba(255,215,120,.08);
     --border-gold-25:rgba(255,215,120,.25);
@@ -44,6 +44,7 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
+    user-select: none;
 }
 #app{
   width: 100%;
@@ -369,7 +370,18 @@ h3{
 .perk-requirements.gold , .next-perks-name.gold{
     color: var(--perk-actorValue-gold);
 }
-
+.show-back-face .back-face{
+    display: flex;
+}
+.show-back-face .front-face{
+    display: none;
+}
+.back-face{
+    display: none;
+}
+.front-face{
+    display: flex;
+}
 /* 1024×768*/
 @media (max-width: 1279px){
     :root{ --ui-scale: 0.88; }

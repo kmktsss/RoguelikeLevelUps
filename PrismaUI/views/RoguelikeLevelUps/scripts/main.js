@@ -46,44 +46,39 @@ const UI_STATE = {
     return `
       <div class="perk-card-container">
         <div class="perk-card-interactive">
+          <div class="perk-card card-front">
+            <h2 class="perk-name">${formattedName}</h2>
+            <div class="perk-requirements ${UTILS.getActorValueColor(perk.actorValue)}">${INIT_DATA.avFullNames[perk.actorValue].toUpperCase()} [${perk.cost}]</div>
 
-            <!-- BACK FACE -->
-            <div class="perk-card card-back">
-              <h2 class="perk-name">${formattedName}</h2>
-              <div class="perk-requirements ${UTILS.getActorValueColor(perk.actorValue)}">${INIT_DATA.avFullNames[perk.actorValue].toUpperCase()} [${perk.cost}]</div>
-
-              <h3>${nextLabel}</h3>
-              <div class="scroll-wrapper scroll-wrapper--next-perks">
-                <div class="next-perks-container">${nextItems}</div>
+            <!-- Font face -->
+              <div class="scroll-wrapper view-info front-face">
+                <div class="perk-description">${perk.description}</div>
               </div>
-              <button class="select-btn" data-action="select">${INIT_DATA.translation.selectButton}</button>
-
-            </div>
-
-            <!-- FRONT FACE -->
-            <div class="perk-card card-front">
-              <h2 class="perk-name">${formattedName}</h2>
-              <div class="perk-requirements ${UTILS.getActorValueColor(perk.actorValue)}">${INIT_DATA.avFullNames[perk.actorValue].toUpperCase()} [${perk.cost}]</div>
-              <div class="scroll-wrapper">
-                  <div class="perk-description">${perk.description}</div>
-              </div>
-              <div class="perk-extra">
+              <div class="perk-extra view-info front-face">
                 <span>${ranksLabel}</span>
                 <span>${nextPerksLabel}</span>
               </div>
 
-              <button class="select-btn" data-action="select">${INIT_DATA.translation.selectButton}</button>
-            </div>
+            ${
+              !isFinalPerk
+              ? `<!-- Back face -->
+              <h3 class="view-next back-face">${nextLabel}</h3>
+              <div class="scroll-wrapper scroll-wrapper--next-perks view-next back-face">
+                <div class="next-perks-container">${nextItems}</div>
+              </div>
+            `
             
+              : ""
+            }
+
+            <button class="select-btn" data-action="select">${INIT_DATA.translation.selectButton}</button>
           </div>
-          ${
-            !isFinalPerk 
-            ?`<button class="flip-btn" data-action="flip">
-              ${SVG.FLIP_ICON}
-            </button>`
-            :""
-          }
-          
+        </div>
+        ${
+          !isFinalPerk
+          ? `<button class="flip-btn" data-action="flip">${SVG.FLIP_ICON}</button>`
+          : ""
+        }
       </div>
     `;
   }
@@ -120,30 +115,21 @@ const UI_STATE = {
       window.RLU_MinimizeView("ok");  
     });
 
-    document.querySelectorAll(".perk-card-container").forEach((card,index_container) => {
-        const interactiveCard = card.querySelector(".perk-card-interactive");
-        const frontCard = card.querySelector(".card-front");
-        const flipBtn = card.querySelector(".flip-btn");
-        if (flipBtn){
-          flipBtn.addEventListener("click", () => {
-            if(!STORES.CARD_STORE.isTimeoutRunning) {
-              STORES.CARD_STORE.startTimeout(()=>{frontCard.classList.toggle("card-hide")},600)
-              interactiveCard.classList.toggle("flip");
-            }
-          });
+    document.querySelectorAll(".perk-card-container").forEach((card, index_container) => {
+      // one face, no animation: the button only swaps which content is visible
+      const flipBtn = card.querySelector(".flip-btn");
+      if (flipBtn) {
+        flipBtn.addEventListener("click", () => card.classList.toggle("show-back-face"));
+      }
+
+      card.querySelector(".select-btn").addEventListener("click", () => {
+        //to make some consistancy fo rerenders
+        if (!UI_STATE.isSelectBtnLocked) {
+          window.RLU_SelectPerkIndex(index_container);
+          UI_STATE.isSelectBtnLocked = true;
         }
-
-        card.querySelectorAll(".select-btn").forEach(btn=>{
-          btn.addEventListener("click",()=>{
-            //to make some consistancy fo rerenders 
-            if(!UI_STATE.isSelectBtnLocked){
-              window.RLU_SelectPerkIndex(index_container);
-              UI_STATE.isSelectBtnLocked = true;
-            }
-          })
-        })
+      });
     });
-
   }
 
 function updatePerkCount(count) {
