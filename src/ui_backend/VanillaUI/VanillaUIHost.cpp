@@ -102,8 +102,8 @@ void VanillaUIHost::OpenPerkSelectionMenu(std::vector<RE::BGSPerk*> chosenPerks)
         const auto buttonText = std::to_string(i + 1);
         data->buttonText.push_back(RE::BSString(buttonText.c_str()));
     }
-
-    data->buttonText.push_back(RE::BSString("Hide"));
+    const auto hide_text = TranslationManager::Translate("VanillaUIHostHide");
+    data->buttonText.push_back(RE::BSString(hide_text));
 
     data->buttonPressOffset = 0;
     data->isCancellable = false;
