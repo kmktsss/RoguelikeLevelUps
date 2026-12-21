@@ -217,12 +217,14 @@ namespace PerksHandler {
         if (!player) return;
         auto& gameState = player->GetGameStatsData();
         std::int8_t playerPerkCount = gameState.perkCount;
-        logger::debug("Perk points = {}", playerPerkCount);
+        logger::debug("Perk points before learning = {}", playerPerkCount);
         if (playerPerkCount > 0) {
             gameState.perkCount = playerPerkCount - 1;
             player->AddPerk(perk);
             isPendingPerks = false;
             cashedPerks.clear();
+            logger::debug("Perk points after learning = {}", gameState.perkCount);
+            PRNG::UpdateSeedCheckpoint();
             logger::info("Successfully added {} to the player", perk->GetFullName());
         }
     }
@@ -243,19 +245,19 @@ namespace PerksHandler {
 
         size_t pool = availablePerks.size(); 
         int count = std::min(PRandPerkCount, static_cast<int>(pool));
-        PRNG::UpdateSeedCheckpoint();
-        logger::debug("SEED before {}",PRNG::SaveSeed());
+        logger::debug("SEED before {}",PRNG::GetCurrentSeed());
 
         for (int i = 0; i < count; ++i) {
             size_t prand = PRNG::GeneratePRand(pool); 
 
             auto* prandPerk = availablePerks[prand];
             chosenPerks.push_back(prandPerk);
-            logger::debug("PRNG perk #{} is {} seed {}", i, prandPerk->GetFullName(),PRNG::SaveSeed());
+            logger::debug("PRNG perk #{} is {} seed {}", i, prandPerk->GetFullName(),PRNG::GetCurrentSeed());
 
             --pool;
             std::swap(availablePerks[prand], availablePerks[pool]);
         }
+        logger::debug("SEED after {}",PRNG::GetCurrentSeed());
         cashedPerks = chosenPerks;  
         isPendingPerks = true;
         return chosenPerks;

@@ -21,14 +21,19 @@ namespace PRNG {
         std::mt19937 rng(std::random_device{}());
         std::uniform_int_distribution<uint32_t> dist(1, UINT32_MAX);
         state = dist(rng);
+        state_checkpoint = state;
         logger::info("PRNG: new seed generated: {}", state);
     }
+    uint32_t GetCurrentSeed(){
+        return state;
+    }
 
-    std::string SaveSeed() { 
+    std::string SaveSeedCheckpoint() { 
         return std::to_string(state_checkpoint); 
     }
     void UpdateSeedCheckpoint(){
         state_checkpoint = state;
+        logger::debug("Updated seed checkpoint = {}", state_checkpoint);
     }
     void LoadSeed(const std::string& savedState) {
         if (savedState.empty()) {

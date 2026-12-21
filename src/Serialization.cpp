@@ -13,7 +13,7 @@ namespace Serialization {
         void OnSave(SKSE::SerializationInterface* a_intfc) {
             logger::info("Serialization OnSave");
             if (a_intfc->OpenRecord(RecordPRNG, RecordVersion)) {
-                std::string state = PRNG::SaveSeed();
+                std::string state = PRNG::SaveSeedCheckpoint();
                 std::uint32_t len = static_cast<std::uint32_t>(state.size());
                 a_intfc->WriteRecordData(&len, sizeof(len));
                 a_intfc->WriteRecordData(state.data(), len);
