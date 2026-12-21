@@ -73,34 +73,37 @@ namespace UIBackend {
 
         void GetUIBackendHost()
         {
-            //TODO Read ini setiings 
-            constexpr std::string_view preferred = "prismaui";
+            //ini settings 
+            auto preferred = SettingsLoader::GetUIHost();
 
-            if (preferred == "prismaui") {
+            if (preferred == "PRISMAUI") {
                 if (available_hosts.contains(UIBackendHost::PrismaUI)) {
                     ui_host = std::make_unique<PrismaUIHost>();
-                    logger::info("Using preferred PrismaUI backend");
+                    logger::info("Using preferred PrismaUI backend for UI");
                     return;
                 }
 
                 logger::warn("PrismaUI requested but unavailable");
             }
-            else if (preferred == "magelightui") {
+            else if (preferred == "MAGELIGHTUI") {
                 if (available_hosts.contains(UIBackendHost::MagelightUI)) {
                     ui_host = std::make_unique<MagelightUIHost>();
-                    logger::info("Using preferred MagelightUI backend");
+                    logger::info("Using preferred MagelightUI backend for UI");
                     return;
                 }
 
                 logger::warn("MagelightUI requested but unavailable");
             }
-            else if (preferred == "vanilla") {
+            else if (preferred == "VANILLA") {
                 ui_host = std::make_unique<VanillaUIHost>();
-                logger::info("Using preferred Vanilla backend");
+                logger::info("Using preferred Vanilla backend for UI");
                 return;
             }
+            else if (preferred == "AUTO") {
+                logger::info("Using automatic backend detection for UI");
+            }
             else {
-                logger::warn("Invalid UI backend preference, using automatic detection");
+                logger::warn("Invalid UI backend preference, using automatic detection for UI");
             }
 
             GetAutoUIBackendHost();

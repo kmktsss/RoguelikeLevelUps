@@ -7,4 +7,5 @@ namespace SettingsLoader {
     std::string_view GetKeyNameOpenCloseMenu();
 
     const std::string& GetLanguage(); 
+    const std::string& GetUIHost(); 
 }
