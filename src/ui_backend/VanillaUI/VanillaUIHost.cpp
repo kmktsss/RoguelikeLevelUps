@@ -78,7 +78,7 @@ void VanillaUIHost::OpenPerkSelectionMenu(std::vector<RE::BGSPerk*> chosenPerks)
     auto perkSelectionTitle = TranslationManager::Translate("perkSelectionTitle");
     auto availablePoints = TranslationManager::Translate("availablePoints");
     std::string message =
-        std::format("{}\n{}:{}\n\n", perkSelectionTitle, availablePoints, static_cast<int>(PerksHandler::GetPlayerPerkCount()));
+        std::format("{}\n{}: {}\n\n", perkSelectionTitle, availablePoints, static_cast<int>(PerksHandler::GetPlayerPerkCount()));
 
     for (std::size_t i = 0; i < g_pendingPerks.size(); ++i) {
         const auto perkData = PerksHandler::GetPerkData(g_pendingPerks[i]);
