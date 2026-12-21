@@ -12,10 +12,10 @@ Choose your perks, adapt your build, and embrace the randomness!
 The plugin also features a customizable, collapsible selection interface, additional perk tree information for build planning, and support for multiple languages.
 
 **Supported game versions:**
-- Skyrim Special Edition 1.5.97:  tested with a large modlist (1,300+ mods); no issues found.
-- Skyrim Anniversary Edition 1.6.x and 1.7.x:   tested on 1.6.1170 and 1.7.104.0 Steam ver.; no issues found. Testing was not performed with a large modlist.
-- Skyrim VR:   not tested; but should work.
-- Other runtime versions: Not tested. Compatibility with other versions, including GOG, is unknown BUT MOST LIKELY the plugin may work partially or not at all and crash your game. See [Compatibility](#-compatibility) for more information.
+- Skyrim SE 
+- Skyrim AE
+- Skyrim VR
+See [Compatibility](#-compatibility) for more information.
 
 ---
 
@@ -25,11 +25,15 @@ The plugin also features a customizable, collapsible selection interface, additi
 
 ![Vanilla perk selection blocked](screenshots/1.png)
 
-**The main interface displaying four randomly generated perk choices.**
+**The main interface displaying four randomly generated perk choices. With PrismaUI or MagelightUI**
 
 ![Random perk selection interface](screenshots/2.png)
 
-**Minimized interface displaying the hotkey used to toggle it and the number of unspent perk points.**
+**The main interface displaying four randomly generated perk choices. With Vanilla MessageBox with Oathvein UI**
+
+![Random perk selection interface](screenshots/4.png)
+
+**Minimized interface displaying the hotkey used to toggle it and the number of unspent perk points. With PrismaUI or MagelightUI.**
 
 ![Minimized perk selection interface](screenshots/3.png)
 
@@ -44,14 +48,15 @@ The plugin also features a customizable, collapsible selection interface, additi
 - **Localization Support** — Supports multiple languages and allows users to create their own translations.
 - **Seed-Based Randomization** — Randomized selections are reproducible across save/load cycles.
 - **UI Customization** — Customize interface colors, dimensions, and fonts using CSS.
-
+- **Available for multiple UI Apis** — Available for PrismaUI/MagelightUI APIs and supports Vanilla UI.
 ---
 
 ## Requirements
 
-- [SKSE64](https://skse.silverlock.org/)
-- [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444)
-- [Prisma UI - Next-Gen Web UI Framework](https://www.nexusmods.com/skyrimspecialedition/mods/148718)
+- [[MANDATORY] SKSE64](https://skse.silverlock.org/)
+- [[MANDATORY] Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444)
+- [[OPTIONAL] Prisma UI - Next-Gen Web UI Framework](https://www.nexusmods.com/skyrimspecialedition/mods/148718)
+- [[OPTIONAL] Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303)
 
 Make sure to install all required dependencies before launching the game.
 
@@ -76,7 +81,7 @@ The plugin provides basic configuration through `RoguelikeLevelUps.ini`.
 |---|---|
 | `iKeyOpenCloseMenu` | Keyboard key mapping index used to minimize or restore the perk selection interface. Uses Skyrim's internal key mapping indices. |
 | `sLanguage` | Language identifier used to select the corresponding translation file. Must match the language name in the `MODNAME_LANGUAGE.json` filename. |
-
+| `sUIHost` |  You can configure the UI backend used by the mod. If the selected framework's DLL is not detected the plugin will fall back to Vanilla UI. In Auto mode, the plugin automatically selects an available framework in the following priority order: PrismaUI -> MagelightUI -> Vanilla|
 ### Localization
 
 Translations are stored in the `Translations` directory.
@@ -198,16 +203,10 @@ The plugin is compatible with and recommended for use alongside:
 - Experience
 - Static Skill Leveling Rewritten
 
+**Game versions**
+With commonlib-ng supports SE, AE and VR versions.
 
 ### Known Limitations
-
-**Game versions**
-The plugin hooks directly into the vanilla perk acquisition function using a runtime-specific address. Since this address may differ between Skyrim runtime versions, compatibility with versions other than 1.5.97 (SE), 1.6.x/1.7.x (AE Steam) and VR is not guaranteed.
-
-On unsupported or untested runtime versions, this may cause the game to crash on startup or prevent the plugin from properly intercepting and disabling the vanilla perk acquisition process, resulting in some of the plugin's functionality being unavailable.
-
-Support for additional runtime versions may be added in the future, depending on community demand.
-
 **Mods adding perks to custom Actor Values**
 
 Perks associated with custom Actor Values outside the vanilla perk trees are not currently recognized by the plugin.
@@ -245,23 +244,6 @@ If you encounter a bug or unexpected behavior, please report it through:
 - GitHub Issues.
 - Nexus Mods Bug Reports section.
 
-**Important:** When reporting issues, please attach `RoguelikeLevelUps.log`.
-
-The log file is generated alongside other SKSE plugin logs, usually located in:
-
-`Documents/My Games/Skyrim Special Edition/SKSE/`
-
-Please include the following information in your report:
-
-- Skyrim runtime version
-- SKSE version
-- Roguelike Level Ups version
-- Relevant crash logs (if applicable)
-- Steps to reproduce the issue
-- Other potentially related mods
-
-Detailed bug reports make troubleshooting much easier!
-
 ---
 
 ## License
@@ -277,6 +259,8 @@ See the [LICENSE](LICENSE) file for details.
 - **SKSE Team** — Skyrim Script Extender.
 - **alandtse and the CommonLibSSE-NG contributors** — CommonLibSSE-NG.
 - **StarkMP** — Prisma UI.
+- **Severause** — Magelight UI.
+- **nithog** — Oathvein UI.
 - **mrowrpurr** — SKSE plugin template and introduction to SKSE plugin development.
 
 Special thanks to everyone contributing to the Skyrim modding community!
