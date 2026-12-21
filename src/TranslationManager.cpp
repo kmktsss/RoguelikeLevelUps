@@ -1,23 +1,21 @@
 #include "TranslationManager.h"
-#include "SettingsLoader.h"
 
 #include <algorithm>
 #include <cctype>
 #include <filesystem>
-#include <fstream>
 #include <format>
+#include <fstream>
 
-namespace TranslationManager
-{
-    namespace
-    {
+#include "SettingsLoader.h"
+
+namespace TranslationManager {
+    namespace {
         nlohmann::json translations;
 
         constexpr auto kModName = "RoguelikeLevelUps";
         constexpr auto kTranslationsDir = "Data/SKSE/Plugins/RoguelikeLevelUps/Translations";
 
-        nlohmann::json LoadJsonFile(const std::filesystem::path& path)
-        {
+        nlohmann::json LoadJsonFile(const std::filesystem::path& path) {
             if (!std::filesystem::exists(path)) {
                 logger::warn("Translation file does not exist: {}", path.string());
                 return {};
@@ -39,18 +37,13 @@ namespace TranslationManager
                 }
 
                 return j;
-            }
-            catch (const std::exception& e) {
-                logger::error(
-                    "Failed to parse translation file {}: {}",
-                    path.string(),
-                    e.what());
+            } catch (const std::exception& e) {
+                logger::error("Failed to parse translation file {}: {}", path.string(), e.what());
                 return {};
             }
         }
 
-        std::string GetGameLanguage()
-        {
+        std::string GetGameLanguage() {
             const auto ini = RE::INISettingCollection::GetSingleton();
 
             if (!ini) {
@@ -65,38 +58,28 @@ namespace TranslationManager
 
             std::string lang = setting->data.s;
 
-            std::transform(
-                lang.begin(),
-                lang.end(),
-                lang.begin(),
-                [](unsigned char c) {
-                    return static_cast<char>(std::toupper(c));
-                });
+            std::transform(lang.begin(), lang.end(), lang.begin(),
+                           [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
 
             return lang;
         }
     }
 
-    void Init()
-    {
+    void Init() {
         const std::filesystem::path dir(kTranslationsDir);
 
         const std::string lang = SettingsLoader::GetLanguage();
 
         logger::info("Translation language: {}", lang);
 
-        auto LoadLanguage = [&](std::string_view language)
-        {
-            return LoadJsonFile(
-                dir / std::format("{}_{}.json", kModName, language));
+        auto LoadLanguage = [&](std::string_view language) {
+            return LoadJsonFile(dir / std::format("{}_{}.json", kModName, language));
         };
 
         translations = LoadLanguage(lang);
 
         if (translations.empty() && lang != "ENGLISH") {
-            logger::warn(
-                "Translation for '{}' not found. Falling back to English.",
-                lang);
+            logger::warn("Translation for '{}' not found. Falling back to English.", lang);
 
             translations = LoadLanguage("ENGLISH");
         }
@@ -108,8 +91,16 @@ namespace TranslationManager
         }
     }
 
-    const nlohmann::json& GetTranslation()
-    {
-        return translations;
+    const nlohmann::json& GetTranslation() { return translations; }
+    std::string Translate(std::string_view key) {
+        const std::string keyStr(key);
+
+        if (translations.contains(keyStr) && translations[keyStr].is_string()) {
+            return translations[keyStr].get<std::string>();
+        }
+
+        logger::warn("Missing translation: {}", keyStr);
+
+        return keyStr;
     }
 }

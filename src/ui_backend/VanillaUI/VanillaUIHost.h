@@ -11,22 +11,14 @@ public:
      void OnRevert() override;
      void OnLoad() override;
      void OnStatsMenuClosed() override;
+    
+    static void ApplySelectedPerk(int perkIndex);
+    static void ClosePerkSelectionMenu();
+    static void OpenPerkSelectionMenu(
+        std::vector<RE::BGSPerk*> chosenPerks
+    );
+    static std::vector<RE::BGSPerk*> g_pendingPerks;
 
 private:
-    static std::vector<RE::BGSPerk*> g_pendingPerks;
-    static std::function<void()> g_pendingOnSuccess;
-    static void OnMinimizeResponse(const char* respond);
-
-    static void ClosePerkSelectionMenu();
-    static void MinimizePerkSelectionMenu();
-
-    static void InvokeMinimizePerkSelectionMenu();
-    static void InvokeMaximizePerkSelectionMenu();
-
     static void CheckAndOpenNextSelectionMenu();
-    static void ApplySelectedPerk(int perkIndex);
-    static void OpenPerkSelectionMenu(
-        std::vector<RE::BGSPerk*> chosenPerks,
-        std::function<void()> onSuccess
-    );
 };
