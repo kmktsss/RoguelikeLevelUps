@@ -7,5 +7,7 @@
   "ranksLabel": "RÄNGE",
   "finalPerk": "LETZTER PERK",
   "nextPerks": "NÄCHSTE PERKS",
-  "nextPerk": "NÄCHSTER PERK"
+  "nextPerk": "NÄCHSTER PERK",
+  "VanillaUIHostNotification":"Perk-Auswahl minimiert. Drücke {}, um sie zu öffnen.",
+  "VanillaUIHostHide":"Ausblenden"
 }

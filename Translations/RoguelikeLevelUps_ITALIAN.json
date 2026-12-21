@@ -7,5 +7,7 @@
   "ranksLabel": "RANGHI",
   "finalPerk": "PERK FINALE",
   "nextPerks": "PERK SUCCESSIVI",
-  "nextPerk": "PERK SUCCESSIVO"
+  "nextPerk": "PERK SUCCESSIVO",
+  "VanillaUIHostNotification":"La selezione dei perk è ridotta a icona. Premi {} per aprirla.",
+  "VanillaUIHostHide":"Nascondi"
 }

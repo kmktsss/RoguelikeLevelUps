@@ -7,5 +7,7 @@
   "ranksLabel": "NÍVEIS",
   "finalPerk": "TALENTO FINAL",
   "nextPerks": "PRÓXIMOS TALENTOS",
-  "nextPerk": "PRÓXIMO TALENTO"
+  "nextPerk": "PRÓXIMO TALENTO",
+  "VanillaUIHostNotification":"A seleção de vantagens foi minimizada. Pressione {} para abrir.",
+  "VanillaUIHostHide":"Ocultar"
 }

@@ -7,5 +7,7 @@
   "ranksLabel": "POZIOMY",
   "finalPerk": "OSTATNI ATUT",
   "nextPerks": "KOLEJNE ATUTY",
-  "nextPerk": "KOLEJNY ATUT"
+  "nextPerk": "KOLEJNY ATUT",
+  "VanillaUIHostNotification":"Wybór atutów został zminimalizowany. Naciśnij {}, aby go otworzyć.",
+  "VanillaUIHostHide":"Ukryj"
 }

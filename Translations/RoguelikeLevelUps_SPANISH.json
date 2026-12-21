@@ -7,5 +7,7 @@
   "ranksLabel": "RANGOS",
   "finalPerk": "MEJORA FINAL",
   "nextPerks": "SIGUIENTES MEJORAS",
-  "nextPerk": "SIGUIENTE MEJORA"
+  "nextPerk": "SIGUIENTE MEJORA",
+  "VanillaUIHostNotification":"La selección de ventajas está minimizada. Pulsa {} para abrirla.",
+  "VanillaUIHostHide":"Ocultar"
 }

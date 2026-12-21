@@ -7,5 +7,7 @@
   "ranksLabel": "等级",
   "finalPerk": "最终天赋",
   "nextPerks": "后续天赋",
-  "nextPerk": "下一天赋"
+  "nextPerk": "下一天赋",
+  "VanillaUIHostNotification":"特长选择已最小化。按 {} 键打开。",
+  "VanillaUIHostHide":"隐藏"
 }

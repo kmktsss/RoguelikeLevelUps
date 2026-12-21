@@ -7,5 +7,7 @@
   "ranksLabel": "ランク",
   "finalPerk": "最終パーク",
   "nextPerks": "次のパーク一覧",
-  "nextPerk": "次のパーク"
+  "nextPerk": "次のパーク",
+  "VanillaUIHostNotification":"パーク選択が最小化されました。{} キーを押して開きます。",
+  "VanillaUIHostHide":"非表示"
 }

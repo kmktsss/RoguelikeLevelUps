@@ -7,5 +7,7 @@
   "ranksLabel": "RANGS",
   "finalPerk": "CAPACITÉ FINALE",
   "nextPerks": "CAPACITÉS SUIVANTES",
-  "nextPerk": "CAPACITÉ SUIVANTE"
+  "nextPerk": "CAPACITÉ SUIVANTE",
+  "VanillaUIHostNotification":"La sélection des atouts est réduite. Appuyez sur {} pour l'ouvrir.",
+  "VanillaUIHostHide":"Masquer"
 }

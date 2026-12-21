@@ -7,5 +7,7 @@
   "ranksLabel": "УРОВНИ",
   "finalPerk": "ФИНАЛЬНАЯ",
   "nextPerks": "СЛЕДУЮЩИЕ СПОСОБНОСТИ",
-  "nextPerk": "СЛЕДУЮЩАЯ СПОСОБНОСТЬ"
+  "nextPerk": "СЛЕДУЮЩАЯ СПОСОБНОСТЬ",
+  "VanillaUIHostNotification":"Выбор перков свёрнут. Нажмите {}, чтобы открыть его.",
+  "VanillaUIHostHide":"Скрыть"
 }

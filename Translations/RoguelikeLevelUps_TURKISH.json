@@ -7,5 +7,7 @@
   "ranksLabel": "KADEMELER",
   "finalPerk": "SON YETENEK",
   "nextPerks": "SONRAKİ YETENEKLER",
-  "nextPerk": "SONRAKİ YETENEK"
+  "nextPerk": "SONRAKİ YETENEK",
+  "VanillaUIHostNotification":"Yetenek seçimi küçültüldü. Açmak için {} tuşuna basın.",
+  "VanillaUIHostHide":"Gizle"
 }

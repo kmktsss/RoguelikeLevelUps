@@ -7,5 +7,7 @@
   "ranksLabel": "ÚROVNĚ",
   "finalPerk": "FINÁLNÍ SCHOPNOST",
   "nextPerks": "DALŠÍ SCHOPNOSTI",
-  "nextPerk": "DALŠÍ SCHOPNOST"
+  "nextPerk": "DALŠÍ SCHOPNOST",
+  "VanillaUIHostNotification":"Výběr bonusů je sbalený. Stisknutím {} jej otevřete.",
+  "VanillaUIHostHide":"Skrýt"
 }
