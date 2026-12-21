@@ -2,6 +2,7 @@
 
 #include <unordered_set>
 #include <unordered_map>
+#include <nlohmann/json.hpp>  
 
 struct PerkData {
     RE::BGSPerk* source = nullptr;
@@ -13,6 +14,7 @@ struct PerkData {
     int maxRank = 1;
     std::vector<PerkData> nextPerks;
 };
+void to_json(nlohmann::json& j, const PerkData& p);
 
 namespace PerksHandler {
     using PerkMap = std::unordered_map<RE::ActorValue, std::unordered_set<RE::BGSPerk*>>;

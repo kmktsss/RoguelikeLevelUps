@@ -3,12 +3,6 @@
 #include "SettingsLoader.h"
 #include "TranslationManager.h"
 
-void to_json(nlohmann::json& j, const PerkData& p) {
-    j = nlohmann::json{{"name", p.name},          {"actorValue", p.actorValue},
-                       {"cost", p.cost},          {"description", p.description},
-                       {"thisRank", p.thisRank},  {"maxRank", p.maxRank},
-                       {"nextPerks", p.nextPerks}};
-}
 
 PRISMA_UI_API::IVPrismaUI1* PrismaUIHost::PrismaUI = nullptr;
 uint64_t PrismaUIHost::view = 0;

@@ -1,8 +1,16 @@
 #include "PerksHandler.h"
 #include "prng.h"
+#include <nlohmann/json.hpp>  
 
 using PerkDataMap = std::unordered_map<RE::BGSPerk*, PerkData>;
 using PerkMap = std::unordered_map<RE::ActorValue, std::vector<RE::BGSPerk*>>;
+void to_json(nlohmann::json& j, const PerkData& p) {
+    j = nlohmann::json{{"name", p.name},          {"actorValue", p.actorValue},
+                       {"cost", p.cost},          {"description", p.description},
+                       {"thisRank", p.thisRank},  {"maxRank", p.maxRank},
+                       {"nextPerks", p.nextPerks}};
+}
+
 namespace PerksHandler {
     namespace {
         // possible ui issues for more than 5

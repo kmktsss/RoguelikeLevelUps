@@ -1,5 +1,6 @@
 #pragma once
 #include "../../ui_backend/UIHost.h"
+#include "../../ui_api/MagelightUI_API.h"
 #include <functional>
 #include <vector>
 
@@ -13,12 +14,9 @@ public:
      void OnStatsMenuClosed() override;
 
 private:
-    // static PRISMA_UI_API::IVPrismaUI1* PrismaUI;
-    // static PrismaView view;
-
+    static MAGELIGHT_API::ViewId view;
     static std::vector<RE::BGSPerk*> g_pendingPerks;
     static std::function<void()> g_pendingOnSuccess;
-    static void OnMinimizeResponse(const char* respond);
 
     static void ClosePerkSelectionMenu();
     static void MinimizePerkSelectionMenu();
