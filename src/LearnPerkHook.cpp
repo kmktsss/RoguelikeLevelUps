@@ -1,19 +1,40 @@
 #include "LearnPerkHook.h"
+
+#include "PerksHandler.h"
 #include "TranslationManager.h"
+#include "ui_backend/UIHandler.h"
+#include <unordered_set>
 
-void LearnPerkHook::Hook()
-{
-    uintptr_t address = REL::VariantID(51648, 52521, 0x8EE6D0).address();
-    _LearnPerk = SKSE::GetTrampoline().write_branch<5>(address, LearnPerk);
+void LearnPerkHook::Hook() {
+    uintptr_t address = REL::VariantID(0, 52592, 0).address();
+    uintptr_t offset = REL::VariantOffset(0, 0x36, 0).offset();
+    _LearnPerk = SKSE::GetTrampoline().write_call<5>(address + offset, LearnPerk);
+}
+void LearnPerkHook::LearnPerk(RE::StatsMenu* menu) {
+    auto* data = menu ? menu->GetRuntimeData() : nullptr;
+    if (!data || !data->unk1C8) {
+        return;
+    }
+    //vanilla tree;
+    if(data->selectedTree >= 0 && data->selectedTree <= 17){
+        logger::info("Vanilla tree perk, tree index {}",data->selectedTree);
+        // ShowLearnPerkMessageBox();
+    }else{ // not vanilla tree
+    }
+    std::int8_t playerPerkCountBefore = PerksHandler::GetPlayerPerkCount();
+    _LearnPerk(menu);
+    std::int8_t playerPerkCountCurrent = PerksHandler::GetPlayerPerkCount();
+    // if changed
+    if(playerPerkCountBefore != playerPerkCountCurrent){
+        // clear cached stuff
+        UIHandler::OnRevert();
+        // open again if needed if it is 0 it will not open
+        UIHandler::OnStatsMenuClosed();
+    }
+    
 }
 
-void LearnPerkHook::LearnPerk(RE::StatsMenu* a1)
-{
-    ShowLearnPerkMessageBox();
-}
-
-void LearnPerkHook::ShowLearnPerkMessageBox()
-{
+void LearnPerkHook::ShowLearnPerkMessageBox() {
     auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
     if (!vm) {
         return;
@@ -34,10 +55,5 @@ void LearnPerkHook::ShowLearnPerkMessageBox()
 
     auto args = RE::MakeFunctionArguments(std::move(text));
 
-    vm->DispatchStaticCall(
-        "Debug",
-        "MessageBox",
-        args,
-        result
-    );
+    vm->DispatchStaticCall("Debug", "MessageBox", args, result);
 }

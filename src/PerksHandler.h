@@ -27,4 +27,5 @@ namespace PerksHandler {
     std::vector<RE::BGSPerk*> GeneratePRandomPerkSelection();
     std::int8_t GetPlayerPerkCount();
     void OnRevert();
+    bool IsPerkInDatabase(RE::BGSPerk* perk);
 }

@@ -1,6 +1,8 @@
 #include "PerksHandler.h"
+
+#include <nlohmann/json.hpp>
+
 #include "prng.h"
-#include <nlohmann/json.hpp>  
 
 using PerkDataMap = std::unordered_map<RE::BGSPerk*, PerkData>;
 using PerkMap = std::unordered_map<RE::ActorValue, std::vector<RE::BGSPerk*>>;
@@ -198,7 +200,7 @@ namespace PerksHandler {
 
         for (auto& [perkPtr, data] : perkDataDatabase) {
             logger::debug("[{}] {} | AV: {} | cost: {} | rank {}/{} | nextPerks: {}", perkPtr->GetFormID(), data.name,
-                         data.actorValue, data.cost, data.thisRank, data.maxRank, data.nextPerks.size());
+                          data.actorValue, data.cost, data.thisRank, data.maxRank, data.nextPerks.size());
         }
     }
 
@@ -228,8 +230,8 @@ namespace PerksHandler {
             logger::info("Successfully added {} to the player", perk->GetFullName());
         }
     }
-    std::vector<RE::BGSPerk*> GeneratePRandomPerkSelection(){
-        if(isPendingPerks == true){
+    std::vector<RE::BGSPerk*> GeneratePRandomPerkSelection() {
+        if (isPendingPerks == true) {
             return cashedPerks;
         }
         std::vector<RE::BGSPerk*> chosenPerks;
@@ -238,41 +240,50 @@ namespace PerksHandler {
 
         auto availablePerks = GetAvailablePerks(player);
         logger::info("Available perks size {}", availablePerks.size());
-        
+
         if (availablePerks.size() < PRandPerkCount) {
             logger::warn("Available perks number is less than perk options");
         }
 
-        size_t pool = availablePerks.size(); 
+        size_t pool = availablePerks.size();
         int count = std::min(PRandPerkCount, static_cast<int>(pool));
-        logger::debug("SEED before {}",PRNG::GetCurrentSeed());
+        logger::debug("SEED before {}", PRNG::GetCurrentSeed());
 
         for (int i = 0; i < count; ++i) {
-            size_t prand = PRNG::GeneratePRand(pool); 
+            size_t prand = PRNG::GeneratePRand(pool);
 
             auto* prandPerk = availablePerks[prand];
             chosenPerks.push_back(prandPerk);
-            logger::debug("PRNG perk #{} is {} seed {}", i, prandPerk->GetFullName(),PRNG::GetCurrentSeed());
+            logger::debug("PRNG perk #{} is {} seed {}", i, prandPerk->GetFullName(), PRNG::GetCurrentSeed());
 
             --pool;
             std::swap(availablePerks[prand], availablePerks[pool]);
         }
-        logger::debug("SEED after {}",PRNG::GetCurrentSeed());
-        cashedPerks = chosenPerks;  
+        logger::debug("SEED after {}", PRNG::GetCurrentSeed());
+        cashedPerks = chosenPerks;
         isPendingPerks = true;
         return chosenPerks;
     }
-    std::int8_t GetPlayerPerkCount(){
+    std::int8_t GetPlayerPerkCount() {
         auto* player = RE::PlayerCharacter::GetSingleton();
-        if (!player){
+        if (!player) {
             logger::error("No player singleton");
             return 0;
-        } 
+        }
         auto& gameState = player->GetGameStatsData();
         return gameState.perkCount;
     }
-    void OnRevert(){
+    void OnRevert() {
         isPendingPerks = false;
         cashedPerks.clear();
+    }
+    bool IsPerkInDatabase(RE::BGSPerk* perk) {
+        if (!perk) return false;
+        for (const auto& [av, perks] : perkDatabase) {
+            if (perks.contains(perk)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
