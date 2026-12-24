@@ -6,8 +6,8 @@
 #include <unordered_set>
 
 void LearnPerkHook::Hook() {
-    uintptr_t address = REL::VariantID(0, 52592, 0).address();
-    uintptr_t offset = REL::VariantOffset(0, 0x36, 0).offset();
+    uintptr_t address = REL::VariantID(51715, 52592, 0x8F8520).address();
+    uintptr_t offset = REL::VariantOffset(0x36, 0x36, 0x42).offset();
     _LearnPerk = SKSE::GetTrampoline().write_call<5>(address + offset, LearnPerk);
 }
 void LearnPerkHook::LearnPerk(RE::StatsMenu* menu) {

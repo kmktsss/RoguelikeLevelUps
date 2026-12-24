@@ -8,4 +8,5 @@ namespace SettingsLoader {
 
     const std::string& GetLanguage(); 
     const std::string& GetUIHost(); 
+    const std::string& GetMenuTriggerName();
 }

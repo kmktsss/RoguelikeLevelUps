@@ -12,6 +12,7 @@ namespace SettingsLoader {
         std::string_view sKeyOpenCloseMenu = "U";
         std::string sLanguage = "ENGLISH"; 
         std::string sUIHost = "PRISMAUI"; 
+        std::string sMenuTriggerName = "STATSMENU"; 
     }
 
     uint32_t GetKeyOpenCloseMenu()
@@ -30,6 +31,10 @@ namespace SettingsLoader {
     const std::string& GetUIHost()
     {
         return sUIHost;
+    }
+    const std::string& GetMenuTriggerName()
+    {
+        return sMenuTriggerName;
     }
     bool TryParseUInt32(const char* str, uint32_t& out)
     {
@@ -97,9 +102,19 @@ namespace SettingsLoader {
             [](unsigned char c) { return static_cast<char>(std::toupper(c)); }
         );
 
+        const char* menuTriggerNameValue = ini.GetValue("General", "sMenuTriggerName", "STATSMENU");
+        sMenuTriggerName = menuTriggerNameValue;
+
+        std::transform(
+            sMenuTriggerName.begin(),
+            sMenuTriggerName.end(),
+            sMenuTriggerName.begin(),
+            [](unsigned char c) { return static_cast<char>(std::toupper(c)); }
+        );
+
         logger::info(
-            "Settings loaded: iKeyOpenCloseMenu={} sKeyOpenCloseMenu={} sLanguage={} sUIHost={}",
-            iKeyOpenCloseMenu, sKeyOpenCloseMenu, sLanguage, sUIHost
+            "Settings loaded: iKeyOpenCloseMenu={} sKeyOpenCloseMenu={} sLanguage={} sUIHost={} sMenuTriggerName={}",
+            iKeyOpenCloseMenu, sKeyOpenCloseMenu, sLanguage, sUIHost, sMenuTriggerName
         );
     }
 }
