@@ -115,69 +115,27 @@ You can also modify other files inside:
 ---
 
 ## How It Works
-
-### 1. Perk Tree Initialization
-
-When the game starts, the plugin scans the vanilla Actor Values and collects the available perk trees.
-
-These include:
-
-- Alteration
-- Conjuration
-- Destruction
-- Illusion
-- Restoration
-- Enchanting
-- Smithing
-- Heavy Armor
-- Block
-- Two-Handed
-- One-Handed
-- Archery
-- Light Armor
-- Sneak
-- Lockpicking
-- Pickpocket
-- Speech
-- Alchemy
-
+### 1. Perks Initialization
+When the game starts, the plugin scans vanilla Actor Values and collects the available perk trees.
 ### 2. Random Seed Generation
-
 When starting a new game, the plugin generates a random seed and associates it with the current save.
-
 This seed is used by the plugin's pseudorandom number generator (PRNG) to determine perk selections.
-
 ### 3. Perk Selection
-
 Whenever you have unspent perk points, the plugin automatically opens its selection interface when you close the vanilla perk menu or load a save.
-
 Four perks are pseudorandomly selected from the pool of perks currently available to your character.
-
 After each generation, the internal seed is updated.
-
 ### 4. Save/Load Persistence
-
-The current random seed is stored in the save file.
-
+The current random seed is stored in your save file.
 When loading a save:
-- If a previously stored seed exists, it is restored and reused.
-- If no seed is found, a new random seed is generated.
-
-This ensures that reloading a save after a level-up does not automatically produce a completely different random sequence of selections.
-
-**Important:** The seed does not store specific perk selections. Instead, it reproduces the pseudorandom numbers used during generation.
-
-The actual perk pool is dynamically determined by your character's current progression.
-
-This means that if your character's skills or available perks change between saves, the same pseudorandom indices may correspond to different perks.
-
+If a previously stored seed exists, it is restored and reused.
+If no seed is found, a new random seed is generated.
+Important: The seed does not store specific perk selections. Instead, it reproduces the pseudorandom numbers used during generation.
+The actual perk pool is dynamically determined by your character's current progression. This means that if your character's skills or available perks change between saves, the same pseudorandom indices may correspond to different perks.
 ### 5. Randomization Distribution
-
 Both the random and pseudorandom number generators used by the plugin are designed to provide an approximately uniform distribution.
-
 There are no intentional preferences or weighting towards specific perk trees or individual perks.
-
-For potential limitations and edge cases, see [Compatibility](#-compatibility).
+### 6. Vanilla-way perk learning restriction
+The mod prevents you from learning perks that are already registered in RLU perk database. If you attempt to learn one through the vanilla perk menu, the mod will block the action and notify you that you need to close the menu. Perks not registered in the database can still be learned normally.
 
 ---
 
@@ -217,7 +175,9 @@ If possible, use a custom perk system provided by the respective mod instead.
 
 **Custom Skills Framework**
 
-Perks belonging to custom skills implemented through Custom Skills Framework are not supported by the plugin's current perk scanning system.
+Perks belonging to custom skills added through Custom Skills Framework are not detected by this mod's perk database. As a result, they won't appear in the pool of perks offered by this mod, and learning them won't be blocked by its vanilla perk learning restriction.
+If a CSF-based mod uses its own perk points for progression, there should be no conflict. You can learn and upgrade its perks normally.
+If a CSF-based mod uses vanilla perk points, you can still spend them to learn or upgrade its perks. However, since you spend a vanilla perk point, RLU will no longer offer you a free perk upgrade in return.
 
 **Changing the Vanilla Perk System**
 
