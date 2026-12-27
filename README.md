@@ -207,10 +207,18 @@ If you encounter a bug or unexpected behavior, please report it through:
 ---
 
 ## License
+This project is licensed under the GNU General Public License
+v3.0 or later (GPL-3.0-or-later).
 
-This project is licensed under the MIT License.
+Copyright (C) 2026 kmktsss
 
-See the [LICENSE](LICENSE) file for details.
+The project uses CommonLibSSE-NG, which is distributed under
+GPL-3.0-or-later with applicable exceptions.
+
+For more details see:
+[LICENSE](LICENSE) and 
+[EXCEPTIONS.md](EXCEPTIONS.md)
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 ---
 
